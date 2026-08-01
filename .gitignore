@@ -7,6 +7,9 @@ __pycache__/
 *.so
 
 # Distribution / packaging
+lib64
+include
+bin
 .Python
 build/
 develop-eggs/
