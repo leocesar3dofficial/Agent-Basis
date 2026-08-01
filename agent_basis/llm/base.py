@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Optional
@@ -11,6 +13,7 @@ class LLMResponse:
     output_tokens: int = 0
     finish_reason: Optional[str] = None
     raw: Optional[dict] = None
+
 
 @dataclass
 class LLMConfig:
@@ -30,21 +33,17 @@ class BaseLLMClient(ABC):
     @abstractmethod
     def complete(self, prompt: str, **kwargs) -> LLMResponse:
         """Send a single-turn prompt and return a response."""
-        raise NotImplementedError
 
     @abstractmethod
     def chat(self, messages: list[dict], **kwargs) -> LLMResponse:
         """Send a multi-turn conversation and return a response."""
-        raise NotImplementedError
 
     @abstractmethod
     def stream(self, messages: list[dict], **kwargs):
         """Yield response chunks as they arrive."""
-        raise NotImplementedError
 
     def _merge_params(self, **kwargs) -> dict:
         """Helper to merge instance config with call-specific overrides."""
-
         params = {
             "model": self.config.model,
             "max_tokens": self.config.max_tokens,

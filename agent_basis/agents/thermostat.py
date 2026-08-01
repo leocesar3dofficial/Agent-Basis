@@ -1,14 +1,16 @@
-from src.ComputationalAgent import ComputationalAgent
+from .base import ComputationalAgent
 
 
 class ThermostatAgent(ComputationalAgent):
-    def __init__(self, target_temp=22):
+    """A simple thermostat agent that tries to hit a target temperature."""
+
+    def __init__(self, target_temp: float = 22):
         super().__init__("thermostat")
         self.target = target_temp
         self.current = None
 
-    def update_state(self, observation):
-        self.current = observation["temperature"]
+    def update_state(self, observation) -> None:
+        self.current = observation["observation"]
 
     def decide(self):
         if self.current is None:

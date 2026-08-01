@@ -1,34 +1,38 @@
 # Agent-Basis
 
-A small Python project containing base agent classes and clients.
+A small Python library for building simple agents and experimenting with LLM-backed clients.
 
 ## Overview
 
-- Provides base classes and example agents in `src/`.
-- Entry point: `Execute.py`.
+- Core package: `agent_basis/`
+- Example script: `execute.py`
+- Packaging metadata: `pyproject.toml`
 
 ## Quick start
 
 1. Create and activate a virtual environment:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python3 -m venv .
+source ./bin/activate
 ```
 
-2. (Optional) Install dependencies if you have a `requirements.txt`:
+2. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Run the project:
+3. Run the example:
 
 ```bash
-python Execute.py
+python execute.py
 ```
 
-## Notes
+## Project layout
 
-- A `.gitignore` is already present to exclude common Python artifacts.
-- Edit `src/` files to extend or configure agents.
+- `agent_basis/agents/` — agent abstractions and example thermostat agent
+- `agent_basis/llm/` — LLM client abstractions and concrete clients
+- `agent_basis/environment.py` — simple environment wrapper
+- `examples/` — runnable usage examples
+- `tests/` — package regression tests
