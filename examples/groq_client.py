@@ -1,31 +1,12 @@
+
 import os
-from pathlib import Path
 
 from agent_basis import LLMConfig, GroqClient
-
-
-def load_dotenv(path: Path | None = None) -> None:
-    dotenv_path = path or Path(__file__).resolve().parents[1] / ".env"
-    if not dotenv_path.exists():
-        return
-
-    for raw_line in dotenv_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#"):
-            continue
-
-        if "=" in line:
-            key, value = line.split("=", 1)
-        elif ":" in line:
-            key, value = line.split(":", 1)
-        else:
-            continue
-
-        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+from agent_basis.utils import Utils
 
 
 def main() -> None:
-    load_dotenv()
+    Utils.load_dotenv()
 
     api_key = os.getenv("GROQ_API_KEY", "").strip()
     if not api_key:
