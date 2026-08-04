@@ -33,7 +33,8 @@ class GroqClient(BaseLLMClient):
             **params,
         }
 
-        resp = self.session.post(f"{self.BASE_URL}/chat/completions", json=payload)
+        url: str = f"{self.BASE_URL}/chat/completions"
+        resp = self.session.post(url, json=payload)
         resp.raise_for_status()
         data = resp.json()
 
