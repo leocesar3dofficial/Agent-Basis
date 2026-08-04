@@ -2,7 +2,7 @@
 import os
 
 from agent_basis import LLMConfig, GroqClient
-from agent_basis.utils import Utils
+from agent_basis import Utils
 
 
 def main() -> None:
