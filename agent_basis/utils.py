@@ -7,7 +7,7 @@ class Utils:
     @staticmethod
     def load_dotenv(path: Path | None = None) -> None:
         dotenv_path = path or Path(__file__).resolve().parents[1] / ".env"
-        print(f"Loading environment variables from: {dotenv_path}")
+        
         if not dotenv_path.exists():
             return
 

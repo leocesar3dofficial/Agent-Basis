@@ -14,7 +14,7 @@ class Message:
     sender: str
     receiver: str
     content: Any
-    timestamp: datetime = field(default_factory=datetime.utcnow)
+    timestamp: datetime = field(default_factory=datetime.now)
 
 
 class ComputationalAgent(ABC):
