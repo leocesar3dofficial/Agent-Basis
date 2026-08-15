@@ -21,6 +21,7 @@ class LLMConfig:
     api_key: str
     max_tokens: int = 1000
     temperature: float = 1.0
+    think: bool = False  # whether to use "think" mode (if supported by the LLM)
     extra_params: dict = field(default_factory=dict)
 
 
@@ -48,6 +49,7 @@ class BaseLLMClient(ABC):
             "model": self.config.model,
             "max_tokens": self.config.max_tokens,
             "temperature": self.config.temperature,
+            "think": self.config.think,
             **self.config.extra_params,
         }
         params.update(kwargs)

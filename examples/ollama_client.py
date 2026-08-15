@@ -3,8 +3,9 @@ from agent_basis import LLMConfig, OllamaClient
 
 def main() -> None:
     config = LLMConfig(
-        model="granite4.1:8b",
+        model="gemma4:e2b",
         api_key="",
+        think=False,
     )
     client = OllamaClient(config)
 
