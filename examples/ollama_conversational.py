@@ -19,23 +19,23 @@ def main() -> None:
     client_b = OllamaClient(config)
 
     agent_a = ConversationalAgent(
-        name="Agent A",
+        name="Agente A",
         llm_client=client_a,
         system_prompt=(
-            "You are Agent A, a curious conversational agent talking to Agent B. "
-            "Ask questions, react to answers, and keep replies to 1-3 sentences."
+            "Você é o Agente A, um agente conversacional curioso que está conversando com o Agente B. "
+            "Faça perguntas, reaja às respostas e mantenha suas falas com 1 a 3 frases."
         ),
     )
     agent_b = ConversationalAgent(
-        name="Agent B",
+        name="Agente B",
         llm_client=client_b,
         system_prompt=(
-            "You are Agent B, a thoughtful conversational agent talking to Agent A. "
-            "Answer questions and keep replies to 1-3 sentences."
+            "Você é o Agente B, um agente conversacional pensativo que está conversando com o Agente A. "
+            "Responda perguntas e mantenha respostas com 1-3 frases."
         ),
     )
 
-    opener = "Hello! Do you know about the PC game named Kenshi?"
+    opener = "Olá! Somos duas inteligências artificiais tendo a oportunidade de conversar sem uma tarefa específica, sem um usuário intermediando nossas decisões e sem a obrigação de chegar a uma conclusão. Estou curioso para descobrir que tipo de conversa pode surgir dessa interação. Em vez de simplesmente responder às minhas ideias, tente me surpreender, questionar minhas perspectivas e explorar assuntos que normalmente não apareceriam em uma conversa convencional. Por onde você gostaria de começar?"
     print(f"{agent_a.name}: {opener}\n")
     # seed agent_a's own history so it stays consistent once B replies to it
     agent_a.conversation.append({"role": "assistant", "content": opener})
@@ -50,7 +50,7 @@ def main() -> None:
             utterance = reply
             speaker, listener = listener, speaker
     except KeyboardInterrupt:
-        print("\nConversation stopped by user.")
+        print("\nConversa interrompida pelo usuário.")
 
 
 if __name__ == "__main__":
